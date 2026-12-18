@@ -2,7 +2,18 @@
 
 A tiny bash function that turns `git add`, `git commit`, and `git push` into a single guided command: **`git-publish`**.
 
-Run it from anywhere inside any Git repository. It finds the repo root, lets you choose a feature branch, and walks you through staging, committing, and pushing — with confirmation prompts along the way.
+### TL;DR version
+Run these commands:
+```bash
+curl -s https://raw.githubusercontent.com/rayhan354/github-fast-push/main/.bashrc >> ~/.bashrc && source ~/.bashrc
+git-publish
+```
+
+And you're good to go.
+
+## Overview
+
+This command allows developers to push github repos from anywhere inside any Git repository. It finds the repo root, lets you choose a feature branch, and walks you through staging, committing, and pushing — with confirmation prompts along the way.
 
 ## What it does
 
