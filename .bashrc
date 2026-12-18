@@ -20,9 +20,27 @@ git-publish() {
   read -r -p "Feature branch to commit and push [$current]: " branch
   branch=${branch:-$current}
 
-  if [[ "$branch" == "main" || "$branch" == "master" ]]; then
-    echo "Refusing to commit directly to $branch."
-    return 1
+  # --- Triple-check gate for pushing to main/master ---
+  if [[ "$BRANCH" == "main" || "$BRANCH" == "master" ]]; then
+    echo
+    echo "⚠  You are about to commit and push directly to '$BRANCH'."
+    echo "   This bypasses the normal feature-branch workflow."
+
+    # Check 1: acknowledge the branch
+    read -r -p "1/3  Are you sure you want to work on '$BRANCH'? [y/N] " c1
+    [[ "$c1" =~ ^[Yy]$ ]] || { echo "Aborted."; exit 1; }
+
+    # Check 2: confirm after seeing what will be staged
+    echo
+    echo "Staged changes:"
+    git status --short
+    git diff --cached --stat
+    read -r -p "2/3  Do these changes look correct for '$BRANCH'? [y/N] " c2
+    [[ "$c2" =~ ^[Yy]$ ]] || { echo "Aborted."; exit 1; }
+
+    # Check 3: final confirmation immediately before push
+    read -r -p "3/3  FINAL: push this commit to '$BRANCH' now? [y/N] " c3
+    [[ "$c3" =~ ^[Yy]$ ]] || { echo "Commit kept locally, not pushed."; exit 1; }
   fi
 
   if ! git show-ref --quiet --verify "refs/heads/$branch"; then
